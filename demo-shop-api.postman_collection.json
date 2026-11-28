@@ -8,6 +8,121 @@
       "name": "Functional API Collection",
       "item": [
         {
+          "name": "Module 01: Authentication",
+          "item": [
+            {
+              "name": "01. Login - 200 Valid Credentials",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Case 1: Status Code",
+                      "pm.test('Status code is 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "// Case 2: Schema Validation",
+                      "pm.test('Response has required schema fields', function () {",
+                      "    const json = pm.response.json();",
+                      "    pm.expect(json).to.have.ownProperty('success');",
+                      "    pm.expect(json.data).to.have.ownProperty('access_token');",
+                      "});",
+                      "",
+                      "// Case 3: Business Data",
+                      "pm.test('Business logic data is correct', function () {",
+                      "    const json = pm.response.json();",
+                      "    pm.expect(json.success).to.eql(true);",
+                      "    pm.expect(json.data.access_token).to.be.a('string').and.not.be.empty;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/auth/login"
+              }
+            },
+            {
+              "name": "02. Profile - 401 Missing Token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Case 1: Status Code",
+                      "pm.test('Status code is 401', function () {",
+                      "    pm.response.to.have.status(401);",
+                      "});",
+                      "",
+                      "// Case 2: Schema Validation",
+                      "pm.test('Response has required schema fields', function () {",
+                      "    const json = pm.response.json();",
+                      "    pm.expect(json).to.have.ownProperty('success');",
+                      "    pm.expect(json).to.have.ownProperty('error');",
+                      "});",
+                      "",
+                      "// Case 3: Business Data",
+                      "pm.test('Business logic data is correct', function () {",
+                      "    const json = pm.response.json();",
+                      "    pm.expect(json.success).to.eql(false);",
+                      "    pm.expect(json.error.code).to.eql('auth.unauthenticated');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api/v1/auth/me"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Module 02: Orders",
+          "item": [
+            {
+              "name": "01. Create Order - 201 PRO User",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Case 1: Status Code",
+                      "pm.test('Status code is 201', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "",
+                      "// Case 2: Schema Validation",
+                      "pm.test('Response has required schema fields', function () {",
+                      "    const json = pm.response.json();",
+                      "    pm.expect(json).to.have.ownProperty('success');",
+                      "    pm.expect(json.data).to.have.ownProperty('order_id');",
+                      "});",
+                      "",
+                      "// Case 3: Business Data",
+                      "pm.test('Business logic data is correct', function () {",
+                      "    const json = pm.response.json();",
+                      "    pm.expect(json.success).to.eql(true);",
+                      "    pm.expect(json.data.is_pro_discount).to.eql(true);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/orders"
+              }
+            }
+          ]
+        },
+        {
           "name": "Module 03: Billing & Subscriptions",
           "item": [
             {
@@ -27,7 +142,6 @@
                       "pm.test('Response has required schema fields', function () {",
                       "    const json = pm.response.json();",
                       "    pm.expect(json).to.have.ownProperty('success');",
-                      "    pm.expect(json).to.have.ownProperty('data');",
                       "    pm.expect(json.data).to.have.ownProperty('allowed');",
                       "});",
                       "",
@@ -41,7 +155,45 @@
                   }
                 }
               ],
-              "request": { "method": "POST", "url": "{{base_url}}/api/v1/billing/quota/check" }
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/billing/quota/check"
+              }
+            },
+            {
+              "name": "02. Check Monthly Quota - 422 Quota Exceeded",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Case 1: Status Code",
+                      "pm.test('Status code is 422', function () {",
+                      "    pm.response.to.have.status(422);",
+                      "});",
+                      "",
+                      "// Case 2: Schema Validation",
+                      "pm.test('Response has required schema fields', function () {",
+                      "    const json = pm.response.json();",
+                      "    pm.expect(json).to.have.ownProperty('success');",
+                      "    pm.expect(json).to.have.ownProperty('error');",
+                      "});",
+                      "",
+                      "// Case 3: Business Data",
+                      "pm.test('Business logic data is correct', function () {",
+                      "    const json = pm.response.json();",
+                      "    pm.expect(json.success).to.eql(false);",
+                      "    pm.expect(json.error.code).to.eql('quota.exceeded');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/billing/quota/check"
+              }
             }
           ]
         }
