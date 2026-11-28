@@ -1,0 +1,6 @@
+[
+  { "case_id": "API_BILL_010", "case_name": "Reject when incoming_orders is 0", "payload": { "incoming_orders": 0 }, "expected_status": 422, "expected_error_code": "validation.failed" },
+  { "case_id": "API_BILL_011", "case_name": "Reject when incoming_orders is negative", "payload": { "incoming_orders": -5 }, "expected_status": 422, "expected_error_code": "validation.failed" },
+  { "case_id": "API_BILL_012", "case_name": "Reject when incoming_orders is null", "payload": { "incoming_orders": null }, "expected_status": 422, "expected_error_code": "validation.failed" },
+  { "case_id": "API_BILL_013", "case_name": "Reject when incoming_orders exceeds Free quota", "payload": { "incoming_orders": 99 }, "expected_status": 422, "expected_error_code": "quota.exceeded" }
+]

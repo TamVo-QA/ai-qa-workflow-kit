@@ -1,7 +1,5 @@
 # Module Dependency & Impact Matrix — Demo Shop App
 
-> Sanitized demo matrix used by `scripts/scan_impact.js` to demonstrate automatic downstream module expansion for Impact-Based Regression.
-
 | Changed Module | Directly Impacted Downstream Modules | Shared Coupling / Data Keys |
 |---|---|---|
 | **M01: Authentication** | `M02` (Orders), `M03` (Billing), `M04` (Notifications) | JWT `access_token`, `user_id`, RBAC `role` |

@@ -1,4 +1,3 @@
 # Orders (Demo Downstream Module)
-
-- Order creation verifies user plan (`is_pro`) and monthly quota via Billing service.
-- Emits order confirmation notification on successful checkout.
+- Order creation checks user plan (`is_pro`) and monthly quota via Billing service.
+- Sends order confirmation notification upon successful checkout.

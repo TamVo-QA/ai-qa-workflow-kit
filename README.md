@@ -1,8 +1,8 @@
 # AI-Assisted QA Workflow Kit
 
-A **project-agnostic QA automation framework** built with **9 modular AI skills**, **4 end-to-end workflows**, and **9 Node.js integration scripts** to automate the software testing lifecycle — from requirement ingestion and Figma UI analysis to Jira Xray sync, Postman/Newman API automation, change impact analysis, and daily **GO / NO-GO** release reporting.
+A **project-agnostic AI QA automation workspace** combining **9 modular AI skills**, **4 end-to-end workflows**, and **9 Node.js integration scripts** to automate the software testing lifecycle — from requirement ingestion and Figma UI analysis to Jira Xray sync, Postman/Newman API automation, change impact analysis, and daily **GO / NO-GO** release reporting.
 
-> **NDA & Showcase Notice:** This framework was designed and used in production on a real mobile application (**15 modules, 2,000+ test cases, 1,695-assertion API regression**). All client data has been removed under NDA. This repository showcases the architecture, runnable example scripts (`scripts/`), and sanitized demo outputs (`examples/`). Full internal rulebooks and remaining integration scripts are kept private and are available for live walkthrough during interviews.
+> **Showcase & NDA Notice:** This framework was built and proven on a real production mobile app (**15 modules, 2,000+ test cases, 866 Xray synced cases, 1,695-assertion API regression**). To comply with NDA and protect proprietary QA assets, this repository showcases the **exact end-to-end workspace skeleton** (`.agents/`, `AGENTS.md`, 4 workflows, 9 skill blueprints, 2 runnable Node.js scripts, and a lightweight `demo-shop-app` example). Detailed internal `references/` rulebooks, templates, and remaining integration scripts are kept private and are **available for live walkthrough during interviews**.
 
 ---
 
@@ -17,11 +17,11 @@ flowchart LR
         CR["Change Request / Ticket"]
     end
 
-    subgraph Core["2. AI QA Workflows & Skills"]
-        WF1["Requirement → Test Cases"]
-        WF2["Figma UI → UI Test Cases"]
-        WF3["API → Postman Cloud"]
-        WF4["Change Impact → 3-Tier Sync"]
+    subgraph Core["2. AI QA Orchestration (.agents/)"]
+        WF1["Requirement -> Test Cases"]
+        WF2["Figma UI -> UI Test Cases"]
+        WF3["API -> Postman Cloud"]
+        WF4["Change Impact -> 3-Tier Sync"]
         RG{{"Human-in-the-Loop\nReview Gates"}}
     end
 
@@ -50,79 +50,98 @@ flowchart LR
 
 ---
 
+## Workspace Structure (End-to-End Flow)
+
+```text
+ai-qa-workflow-kit/
+├── AGENTS.md                                          # Global QA governance rules & Review Gates
+├── README.md                                          # Architecture, workflows, skills & CLI guide
+├── .env.example                                       # API credentials template (Jira, Xray, Postman, Figma)
+├── demo-shop-api.postman_collection.json              # Sample Postman collection (3-case assertion standard)
+├── .agents/
+│   ├── workflows/                                     # 4 chained end-to-end QA workflows
+│   │   ├── requirement-to-testcase.md
+│   │   ├── figma-ui-to-testcase.md
+│   │   ├── api-to-postman-cloud.md
+│   │   └── change-impact-cascade.md
+│   └── skills/                                        # 9 modular skills (each with SKILL.md + references/ + assets/ [+ scripts/])
+│       ├── requirement_ingestion/
+│       ├── requirement_analysis/
+│       ├── testcases_generator/
+│       ├── e2e_testcases_generator/
+│       ├── xray_uploader/
+│       ├── postman_script_generator/                  # Includes runnable validate_postman_scripts.js
+│       ├── test_suite_manager/
+│       ├── change_impact_analyzer/                    # Includes runnable scan_impact.js
+│       └── jira_bug_logger/
+├── docs/demo-shop-app/                                # Tier 1: Baseline specs & Module Dependency Matrix
+│   ├── README.md
+│   ├── dependency-matrix.md
+│   ├── billing/ (README.md, api-specs.md)
+│   └── orders/  (README.md)
+└── outputs/                                           # Tier 2 & 3: Analysis, Test Cases, DDT & Reports
+    ├── requirement-analysis/billing/                  # user-stories.md, ui-elements.md, api-analysis.md
+    ├── test-cases/
+    │   ├── billing/ (functional/, ui/, api/)
+    │   ├── e2e/sample_core.md
+    │   └── xray-id-mapping.md                         # TC-ID <-> Jira Xray Key mapping
+    ├── test-data/billing-quota-negative-data.json     # Auto-DDT negative validation dataset
+    └── test-reports/                                  # Automated Smoke & Regression GO/NO-GO reports
+        ├── api-report-smoke-demo.md
+        └── api-report-regression-demo.md
+```
+
+---
+
 ## 4 End-to-End Workflows
 
 | Workflow | What It Does | Key Output & Quality Guardrail |
 |---|---|---|
-| **1. Requirement → Test Cases → Jira Xray** | Turns module specs into BDD User Stories, Q&A audits, and Functional test cases, then uploads them to Jira Xray. | Multi-stage Review Gates, 100% AC coverage check, doc backtracking on spec edits, and zero duplicate Xray IDs. |
-| **2. Figma UI → UI Test Cases → Jira Xray** | Fetches Figma screens in auto-batches, groups state variants (Default, Error, Empty, Popup), and generates UI test cases directly to Xray. | Checks Safe Area, Touch Target, and Accessibility; cross-checks Functional TCs to prevent duplicate coverage. |
-| **3. API → Postman Cloud** | Audits OpenAPI specs against business docs, generates endpoint test cases, injects & lints `pm.test` scripts, and syncs to Postman Cloud. | 3-case assertion standard (Status, Full Schema, Business Data), Auto-DDT for ≥4 `422` cases, and pre-sync script validation. |
-| **4. Change Impact → 3-Tier Cascade Sync** | Traces direct & downstream module impact via `dependency-matrix.md` and applies diff-only updates across Docs, Analysis, and Test Cases. | Preserves existing `TC-ID` and Jira Xray keys (`[ADD]` / `[MODIFY]` / `[DEPRECATE]`) and hands off to Impact-Based Regression. |
+| [requirement-to-testcase.md](./.agents/workflows/requirement-to-testcase.md) | Turns module docs into BDD User Stories, Q&A audits, and Functional test cases, then syncs to Jira Xray. | Multi-stage Review Gates (`Gate 0 -> Final Gate`), 100% AC coverage, doc backtracking, zero duplicate Xray IDs. |
+| [figma-ui-to-testcase.md](./.agents/workflows/figma-ui-to-testcase.md) | Fetches Figma screens in auto-batches, groups state variants (Default, Error, Empty, Popup), and uploads UI test cases to Jira Xray. | Safe Area, Touch Target, Accessibility checks; cross-checked against Functional TCs to prevent duplication. |
+| [api-to-postman-cloud.md](./.agents/workflows/api-to-postman-cloud.md) | Audits OpenAPI specs against business docs, writes API test cases, injects & lints `pm.test` scripts, and pushes to Postman Cloud. | 3-case standard (Status, Full Schema, Business Data), Auto-DDT (>=4 `422` cases), pre-sync JS linter. |
+| [change-impact-cascade.md](./.agents/workflows/change-impact-cascade.md) | Traces direct & downstream module impact via `dependency-matrix.md` and applies diff-only updates across Docs, Analysis, and Test Cases. | Preserves existing `TC-ID` & Jira keys (`[ADD]` / `[MODIFY]` / `[DEPRECATE]`) and hands off to Impact-Based Regression. |
 
 ---
 
 ## 9 Modular QA Skills
 
-| # | Skill | What It Does | Companion Node.js Script(s) |
+| # | Skill | What It Does | Node.js Script(s) |
 |---:|---|---|---|
-| 1 | `requirement_ingestion` | Pulls raw specs from Google Docs/Slides & OpenAPI and splits them into clean module docs. | `fetch_gdoc.js`, `fetch_openapi.js` |
-| 2 | `requirement_analysis` | Audits Functional, Figma UI, and API requirements to produce User Stories, UI inventories, and Q&A lists. | `fetch_figma.js` |
-| 3 | `testcases_generator` | Designs standardized Functional, UI, and API test cases in Jira Xray format. | — |
-| 4 | `e2e_testcases_generator` | Builds 2-layer cross-module E2E suites (*Golden Paths* + *Mutation & Resilience*). | — |
-| 5 | `xray_uploader` | Syncs test cases to Jira Xray Cloud folders while preserving existing issue IDs. | Xray REST/GraphQL sync |
-| 6 | `postman_script_generator` | Converts API test cases into 3-case `pm.test` scripts + JSON DDT datasets and lints them before upload. | `inject_postman_tests.js`, `validate_postman_scripts.js` *(included)* |
-| 7 | `test_suite_manager` | Selects and builds Smoke & Regression suites across all 4 layers, syncs Xray Test Sets/Plans, and runs Newman with **GO / NO-GO** delta reports. | `run_api_suite.js`, `sync_xray_suite.js` |
-| 8 | `change_impact_analyzer` | Scans coupled modules from `dependency-matrix.md`, flags impacted `TC-ID`/Jira keys, and coordinates 3-tier diff updates. | `scan_impact.js` *(included)* |
-| 9 | `jira_bug_logger` | Creates and updates standardized Bug and Improvement tickets directly on Jira Cloud. | `create_jira_bug.js` |
+| 1 | [requirement_ingestion](./.agents/skills/requirement_ingestion/SKILL.md) | Pulls raw specs from Google Docs/Slides & OpenAPI and splits them into concise module docs. | `fetch_gdoc.js`, `fetch_openapi.js` *(private)* |
+| 2 | [requirement_analysis](./.agents/skills/requirement_analysis/SKILL.md) | Audits Functional, Figma UI, and API requirements into User Stories, UI inventories, and Q&A reports. | `fetch_figma.js` *(private)* |
+| 3 | [testcases_generator](./.agents/skills/testcases_generator/SKILL.md) | Generates standardized Functional, UI, and API test cases in Jira Xray format. | — |
+| 4 | [e2e_testcases_generator](./.agents/skills/e2e_testcases_generator/SKILL.md) | Builds 2-layer cross-module E2E suites (*Golden Paths* + *Mutation & Resilience*). | — |
+| 5 | [xray_uploader](./.agents/skills/xray_uploader/SKILL.md) | Syncs test cases to Jira Xray Cloud folders while preserving existing Jira keys. | Xray REST/GraphQL sync *(private)* |
+| 6 | [postman_script_generator](./.agents/skills/postman_script_generator/SKILL.md) | Converts API test cases into 3-case `pm.test` scripts + JSON DDT datasets and lints before sync. | [`validate_postman_scripts.js`](./.agents/skills/postman_script_generator/scripts/validate_postman_scripts.js) *(included)*, `inject_postman_tests.js` *(private)* |
+| 7 | [test_suite_manager](./.agents/skills/test_suite_manager/SKILL.md) | Selects & builds Smoke/Regression suites across all 4 layers, syncs Xray Test Sets/Plans, and runs Newman with **GO / NO-GO** delta reports. | `run_api_suite.js`, `sync_xray_suite.js` *(private)* |
+| 8 | [change_impact_analyzer](./.agents/skills/change_impact_analyzer/SKILL.md) | Scans coupled modules from `dependency-matrix.md`, flags impacted `TC-ID`/Jira keys, and coordinates 3-tier diff updates. | [`scan_impact.js`](./.agents/skills/change_impact_analyzer/scripts/scan_impact.js) *(included)* |
+| 9 | [jira_bug_logger](./.agents/skills/jira_bug_logger/SKILL.md) | Creates and updates standardized Bug and Improvement tickets directly via Jira Cloud REST API. | `create_jira_bug.js` *(private)* |
 
 ---
 
-## Try the Included Scripts Locally
+## Try the Included Showcase Scripts Locally
 
-Requires **Node.js 18+** (zero external npm dependencies needed for these showcase scripts).
+Requires **Node.js 18+** (zero external npm dependencies needed).
 
-### 1. Run Deterministic Change Impact Scan
-Traces `billing` → downstream `orders` & `notifications` via `docs/demo-shop-app/dependency-matrix.md` and lists matching `TC-ID` + Jira Xray keys:
+### 1. Deterministic Change Impact Scan
 ```bash
-node scripts/scan_impact.js --project demo-shop-app --modules billing --keywords quota,pro
+node .agents/skills/change_impact_analyzer/scripts/scan_impact.js   --project demo-shop-app   --modules billing   --keywords quota,pro
 ```
 
-### 2. Run Postman Script Quality Linter
-Validates request naming conventions, JavaScript syntax, and the 3-case assertion standard (`Status`, `Schema`, `Business Data`) on the sample collection:
+### 2. Postman Script Quality Linter
 ```bash
-node scripts/validate_postman_scripts.js examples/sample-collection.postman_collection.json
+node .agents/skills/postman_script_generator/scripts/validate_postman_scripts.js   demo-shop-api.postman_collection.json
 ```
-
-### 3. View Sample Automated Release Report
-See [examples/sample-go-nogo-report.md](./examples/sample-go-nogo-report.md) for an example **GO / NO-GO** API Regression report with daily delta tracking and root-cause tagging.
 
 ---
 
 ## Proven Production Impact (Sanitized Metrics)
 
-- **15 product modules** analyzed end-to-end, producing **2,000+ structured test cases** (Functional, Figma UI, API, and cross-module E2E).
-- **866 test cases** synchronized across **32 folders** in **Jira Xray Cloud** with full ID mapping.
+- **15 product modules** analyzed end-to-end -> **2,000+ test cases** (Functional, Figma UI, API, E2E).
+- **866 test cases** synchronized across **32 folders** in **Jira Xray Cloud** with ID preservation.
 - **374 API requests**, **1,122 `pm.test` assertions**, and **10 JSON DDT datasets** automated in **Postman / Newman**.
 - **100% Smoke pass rate (175/175 assertions)** and **44 real backend defects** (`HTTP 500`, validation bypasses, error-envelope mismatches) surfaced in a **1,695-assertion** Staging Regression run.
-
----
-
-## Repository Structure
-
-```text
-ai-qa-workflow-kit/
-├── README.md                                        # Architecture, workflows, skills & CLI guide
-├── .env.example                                     # Environment variable placeholders
-├── .gitignore                                       # Blocks secrets, keys, and local drafts
-├── scripts/
-│   ├── scan_impact.js                               # Deterministic dependency & TC-ID impact scanner
-│   └── validate_postman_scripts.js                  # Postman naming, JS syntax & 3-case format linter
-├── docs/demo-shop-app/                              # Sanitized demo project specs & dependency matrix
-├── outputs/                                         # Sanitized demo analysis, test cases & Xray mapping
-└── examples/
-    ├── sample-collection.postman_collection.json    # Sample Postman collection for linter demo
-    └── sample-go-nogo-report.md                     # Sample Newman Regression GO/NO-GO report
-```
 
 ---
 

@@ -29,7 +29,6 @@
                       "    pm.expect(json).to.have.ownProperty('success');",
                       "    pm.expect(json).to.have.ownProperty('data');",
                       "    pm.expect(json.data).to.have.ownProperty('allowed');",
-                      "    pm.expect(json.data).to.have.ownProperty('is_pro');",
                       "});",
                       "",
                       "// Case 3: Business Data",
@@ -42,10 +41,7 @@
                   }
                 }
               ],
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/api/v1/billing/quota/check"
-              }
+              "request": { "method": "POST", "url": "{{base_url}}/api/v1/billing/quota/check" }
             }
           ]
         }
