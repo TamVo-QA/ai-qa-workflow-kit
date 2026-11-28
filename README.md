@@ -6,6 +6,15 @@ A **project-agnostic AI QA automation workspace** combining **9 modular AI skill
 
 ---
 
+### Reviewer Quick Start (Open to Inspect)
+- 🟢 **Full Open Skill + Runnable Script:** [`change_impact_analyzer`](./.agents/skills/change_impact_analyzer/) ([`SKILL.md`](./.agents/skills/change_impact_analyzer/SKILL.md) · [`01-impact-and-diff-rules.md`](./.agents/skills/change_impact_analyzer/references/01-impact-and-diff-rules.md) · [`impact-report-template.md`](./.agents/skills/change_impact_analyzer/assets/impact-report-template.md) · [`scan_impact.js`](./.agents/skills/change_impact_analyzer/scripts/scan_impact.js))
+- 🟡 **Open Skill + Jira Xray Templates:** [`testcases_generator`](./.agents/skills/testcases_generator/) ([`SKILL.md`](./.agents/skills/testcases_generator/SKILL.md) · [`testcase-template.md`](./.agents/skills/testcases_generator/assets/testcase-template.md) · [`testcase-api-template.md`](./.agents/skills/testcases_generator/assets/testcase-api-template.md))
+- 🟡 **Runnable Postman Linter:** [`validate_postman_scripts.js`](./.agents/skills/postman_script_generator/scripts/validate_postman_scripts.js)
+- 📘 **Design Notes (Why & Trade-offs):** [`docs/design-notes/architecture-decisions.md`](./docs/design-notes/architecture-decisions.md)
+- 📊 **Sample Automated Reports:** [Smoke (GO)](./outputs/test-reports/api-report-smoke-demo.md) · [Regression (NO-GO)](./outputs/test-reports/api-report-regression-demo.md)
+
+---
+
 ## 1. Problem Statement (What This Solves)
 
 In fast-paced Agile teams, traditional QA and ad-hoc AI chatbot usage hit four recurring bottlenecks:
@@ -98,17 +107,17 @@ flowchart LR
 
 ### 9 Modular QA Skills
 
-| # | Skill | What It Does | Automation Script / CLI |
-|---:|---|---|---|
-| 1 | [requirement_ingestion](./.agents/skills/requirement_ingestion/SKILL.md) | Pulls raw specs from Google Docs/Slides & OpenAPI into concise module docs. | `fetch_gdoc.js`, `fetch_openapi.js` *(private)* |
-| 2 | [requirement_analysis](./.agents/skills/requirement_analysis/SKILL.md) | Audits Functional, Figma UI, and API requirements into User Stories, UI inventories, and Q&A reports. | `fetch_figma.js` *(private)* |
-| 3 | [testcases_generator](./.agents/skills/testcases_generator/SKILL.md) *(Open SKILL + Templates)* | Generates standardized Functional, UI, and API test cases in Jira Xray format. | — |
-| 4 | [e2e_testcases_generator](./.agents/skills/e2e_testcases_generator/SKILL.md) | Builds 2-layer cross-module E2E suites (*Golden Paths* + *Mutation & Resilience*). | — |
-| 5 | [xray_uploader](./.agents/skills/xray_uploader/SKILL.md) | Syncs test cases to Jira Xray Cloud folders while preserving existing Jira keys. | `xray-api-sync` CLI commands *(private)* |
-| 6 | [postman_script_generator](./.agents/skills/postman_script_generator/SKILL.md) | Converts API test cases into 3-case `pm.test` scripts + JSON DDT datasets and lints before sync. | [`validate_postman_scripts.js`](./.agents/skills/postman_script_generator/scripts/validate_postman_scripts.js) *(included)*, `inject_postman_tests.js` *(private)* |
-| 7 | [test_suite_manager](./.agents/skills/test_suite_manager/SKILL.md) | Selects & builds Smoke/Regression suites across all 4 layers, syncs Xray Test Sets/Plans, and runs Newman with **GO / NO-GO** delta reports. | `run_api_suite.js`, `sync_xray_suite.js` *(private)* |
-| 8 | [change_impact_analyzer](./.agents/skills/change_impact_analyzer/SKILL.md) *(Full Open Showcase)* | Scans coupled modules from `dependency-matrix.md`, flags impacted `TC-ID`/Jira keys, and coordinates 3-tier diff updates. | [`scan_impact.js`](./.agents/skills/change_impact_analyzer/scripts/scan_impact.js) *(included)* |
-| 9 | [jira_bug_logger](./.agents/skills/jira_bug_logger/SKILL.md) | Creates and updates standardized Bug and Improvement tickets directly via Jira Cloud REST API. | `create_jira_bug.js` *(private)* |
+| # | Skill | Visibility | What It Does | Automation Script / CLI |
+|---:|---|---|---|---|
+| 1 | [requirement_ingestion](./.agents/skills/requirement_ingestion/SKILL.md) | 🔒 Overview Only | Pulls raw specs from Google Docs/Slides & OpenAPI into concise module docs. | `fetch_gdoc.js`, `fetch_openapi.js` *(private)* |
+| 2 | [requirement_analysis](./.agents/skills/requirement_analysis/SKILL.md) | 🔒 Overview Only | Audits Functional, Figma UI, and API requirements into User Stories, UI inventories, and Q&A reports. | `fetch_figma.js` *(private)* |
+| 3 | [testcases_generator](./.agents/skills/testcases_generator/SKILL.md) | 🟡 Open SKILL + Templates | Generates standardized Functional, UI, and API test cases in Jira Xray format. | — |
+| 4 | [e2e_testcases_generator](./.agents/skills/e2e_testcases_generator/SKILL.md) | 🔒 Overview Only | Builds 2-layer cross-module E2E suites (*Golden Paths* + *Mutation & Resilience*). | — |
+| 5 | [xray_uploader](./.agents/skills/xray_uploader/SKILL.md) | 🔒 Overview Only | Syncs test cases to Jira Xray Cloud folders while preserving existing Jira keys. | `xray-api-sync` CLI commands *(private)* |
+| 6 | [postman_script_generator](./.agents/skills/postman_script_generator/SKILL.md) | 🟡 Open Linter Script | Converts API test cases into 3-case `pm.test` scripts + JSON DDT datasets and lints before sync. | [`validate_postman_scripts.js`](./.agents/skills/postman_script_generator/scripts/validate_postman_scripts.js) *(included)*, `inject_postman_tests.js` *(private)* |
+| 7 | [test_suite_manager](./.agents/skills/test_suite_manager/SKILL.md) | 🔒 Overview Only | Selects & builds Smoke/Regression suites across all 4 layers, syncs Xray Test Sets/Plans, and runs Newman with **GO / NO-GO** delta reports. | `run_api_suite.js`, `sync_xray_suite.js` *(private)* |
+| 8 | [change_impact_analyzer](./.agents/skills/change_impact_analyzer/SKILL.md) | 🟢 Full Open | Scans coupled modules from `dependency-matrix.md`, flags impacted `TC-ID`/Jira keys, and coordinates 3-tier diff updates. | [`scan_impact.js`](./.agents/skills/change_impact_analyzer/scripts/scan_impact.js) *(included)* |
+| 9 | [jira_bug_logger](./.agents/skills/jira_bug_logger/SKILL.md) | 🔒 Overview Only | Creates and updates standardized Bug and Improvement tickets directly via Jira Cloud REST API. | `create_jira_bug.js` *(private)* |
 
 ### Workspace Structure
 
