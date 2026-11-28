@@ -134,7 +134,7 @@ Applied across **~15 modules** over **~6 weeks** by 1 QA Lead + AI Agent:
 |---|---|---|
 | **Throughput** | Multi-sprint manual effort; uneven layer depth. | **~15 modules** (4 layers + API auto) in **~6 weeks** (~2–3 modules/wk). |
 | **Regression & Impact** | Manual spot-checks & spreadsheet tracing. | **`< 2s`** impact scan; **`< 2m`** Smoke; **`~20m`** **~1,600+ assertion** Regression with daily delta. |
-| **Real AI Mistakes Caught** | Hallucinated scope & bad scripts slip through. | `validate_postman_scripts.js` blocked AI one-liner `pm.test` / `.forEach()` loops pre-sync; `Gate 0/1` stripped `Next Plan` controls leaked from slides. |
+| **Real AI Mistakes Caught** | Premature edits & malformed scripts slip through. | **(1) Action bias:** AI frequently tried to skip review and edit official files mid-discussion -> locked down via mandatory `Review Gates` + `Answer Before Acting` rules in `AGENTS.md`.<br>**(2) Malformed API scripts:** AI generated one-liner `pm.test` blocks & `.forEach()` schema loops -> blocked deterministically by `validate_postman_scripts.js` pre-sync. |
 
 *\*Before reflects typical manual effort (not a formally timed benchmark); After reflects observed production runs.*
 
