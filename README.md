@@ -7,7 +7,9 @@ A **project-agnostic AI QA workspace** combining **9 modular AI skills**, **4 en
 ### Reviewer Quick Start (Open to Inspect)
 - 🟢 **Full Open Skill + Script:** [`change_impact_analyzer`](./.agents/skills/change_impact_analyzer/) ([`SKILL.md`](./.agents/skills/change_impact_analyzer/SKILL.md) · [`01-impact-and-diff-rules.md`](./.agents/skills/change_impact_analyzer/references/01-impact-and-diff-rules.md) · [`impact-report-template.md`](./.agents/skills/change_impact_analyzer/assets/impact-report-template.md) · [`scan_impact.js`](./.agents/skills/change_impact_analyzer/scripts/scan_impact.js))
 - 🟡 **Open Skill + Xray Templates:** [`testcases_generator`](./.agents/skills/testcases_generator/) ([`SKILL.md`](./.agents/skills/testcases_generator/SKILL.md) · [`testcase-template.md`](./.agents/skills/testcases_generator/assets/testcase-template.md) · [`testcase-api-template.md`](./.agents/skills/testcases_generator/assets/testcase-api-template.md))
-- 🟡 **Runnable Postman Linter:** [`validate_postman_scripts.js`](./.agents/skills/postman_script_generator/scripts/validate_postman_scripts.js) · 📘 **Design Notes:** [`architecture-decisions.md`](./docs/design-notes/architecture-decisions.md) · 📊 **Reports:** [Smoke (GO)](./outputs/test-reports/api-report-smoke-demo.md) · [Regression (NO-GO)](./outputs/test-reports/api-report-regression-demo.md)
+- 🟡 **Runnable Postman Linter:** [`validate_postman_scripts.js`](./.agents/skills/postman_script_generator/scripts/validate_postman_scripts.js)
+- 📘 **Design Notes (Why & Trade-offs):** [`docs/design-notes/architecture-decisions.md`](./docs/design-notes/architecture-decisions.md)
+- 📊 **Sample Automated Reports:** [Smoke (GO)](./outputs/test-reports/api-report-smoke-demo.md) · [Regression (NO-GO)](./outputs/test-reports/api-report-regression-demo.md)
 
 ---
 
@@ -95,7 +97,7 @@ flowchart LR
 
 ```text
 ai-qa-workflow-kit/
-├── AGENTS.md · README.md · .env.example · demo-shop-api.postman_collection.json
+├── AGENTS.md · README.md · LICENSE · .env.example · demo-shop-api.postman_collection.json
 ├── .agents/
 │   ├── workflows/          # 4 chained workflows (requirement-to-xray, figma-ui-to-xray, api-to-postman-cloud, change-impact-cascade)
 │   └── skills/             # 9 modular skills (SKILL.md + references/ + assets/ [+ scripts/])
@@ -125,8 +127,8 @@ node .agents/skills/postman_script_generator/scripts/validate_postman_scripts.js
 ## 5. Observed Results, Improvements & Limitations (Sanitized)
 
 Applied across **~15 modules** over **~6 weeks** by 1 QA Lead + AI Agent:
-- **Documented Test Cases (~2,000+):** **~860+ Manual TCs** (Functional, UI, E2E) synced across **30+ Xray folders** with **0 duplicate IDs** + **~1,140+ documented API TCs** in Markdown.
-- **Automated API Execution:** **~370+ Postman requests** (~1,100+ static `pm.test` blocks) expanding to **~1,600+ runtime assertions** via **10 DDT datasets** -> **100% Smoke pass (`< 2 min`)** and **40+ backend defects** (`HTTP 500`, validation/schema bugs) surfaced in a **`~20 min`** unattended Regression run.
+- **Documented Test Cases (~2,000+):** **~860+ Manual TCs** (Functional, UI, E2E) synced across **30+ Xray folders** with **0 duplicate IDs** + **~1,140+ documented API test scenarios** (`API_XXX_NNN` specs covering positive, negative & DDT payloads in Markdown).
+- **Automated API Execution:** Those ~1,140+ API scenarios are consolidated via **10 DDT datasets** into **~370+ Postman requests** (~1,100+ static `pm.test` blocks — 3 per request: Status, Schema, Business Data — expanding to **~1,600+ runtime assertions**), achieving **100% Smoke pass (`< 2 min`)** and surfacing **40+ backend defects** (`HTTP 500`, validation/schema bugs) in a **`~20 min`** unattended Regression run.
 
 | QA Activity | Typical Manual / Ad-Hoc Chatbot (Before)* | Observed with Kit (After) |
 |---|---|---|
@@ -140,5 +142,6 @@ Applied across **~15 modules** over **~6 weeks** by 1 QA Lead + AI Agent:
 - **Visual blind spots:** Static Figma checks cannot verify animations, gesture physics, or real-device rendering quirks (kept manual).
 - **Contract dependency:** Outdated OpenAPI specs cause false-positive "Contract Drift" failures requiring human triage with Backend.
 - **Manual-only edge cases:** Multi-user RBAC/IDOR, non-reproducible `429` rate limits, and feature flags are intentionally isolated in `Special (Manual)` folders.
+- **Review gates are non-negotiable:** Skipping human review in early trials led to over-engineered negative cases and scope creep from `Next Plan` slides; enforcing mandatory Review Gates eliminated downstream rework.
 
 **Tech Stack:** `AI Agent Workflows & Skills` · `Node.js` · `Postman / Newman` · `Jira Cloud & Xray API` · `Figma API / MCP` · `OpenAPI / Swagger` · `Google Docs / Slides API`
