@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "Demo Shop API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Functional API Collection",
+      "item": [
+        {
+          "name": "Module 03: Billing & Subscriptions",
+          "item": [
+            {
+              "name": "01. Check Monthly Quota - 200 Allowed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Case 1: Status Code",
+                      "pm.test('Status code is 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "// Case 2: Schema Validation",
+                      "pm.test('Response has required schema fields', function () {",
+                      "    const json = pm.response.json();",
+                      "    pm.expect(json).to.have.ownProperty('success');",
+                      "    pm.expect(json).to.have.ownProperty('data');",
+                      "    pm.expect(json.data).to.have.ownProperty('allowed');",
+                      "    pm.expect(json.data).to.have.ownProperty('is_pro');",
+                      "});",
+                      "",
+                      "// Case 3: Business Data",
+                      "pm.test('Business logic data is correct', function () {",
+                      "    const json = pm.response.json();",
+                      "    pm.expect(json.success).to.eql(true);",
+                      "    pm.expect(json.data.allowed).to.eql(true);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/billing/quota/check"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
