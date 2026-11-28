@@ -54,8 +54,8 @@ flowchart LR
     end
 
     subgraph Core["2. AI QA Orchestration (.agents/)"]
-        WF1["Requirement -> Test Cases"]
-        WF2["Figma UI -> UI Test Cases"]
+        WF1["Requirement -> Jira Xray"]
+        WF2["Figma UI -> Jira Xray"]
         WF3["API -> Postman Cloud"]
         WF4["Change Impact -> 3-Tier Sync"]
         RG{{"Human-in-the-Loop\nReview Gates"}}
@@ -88,8 +88,8 @@ flowchart LR
 
 | Workflow | What It Does | Key Output & Quality Guardrail |
 |---|---|---|
-| [requirement-to-testcase.md](./.agents/workflows/requirement-to-testcase.md) | Turns module docs into BDD User Stories, Q&A audits, and Functional test cases, then syncs to Jira Xray. | Multi-stage Review Gates (`Gate 0 -> Final Gate`), 100% AC coverage, doc backtracking, zero duplicate Xray IDs. |
-| [figma-ui-to-testcase.md](./.agents/workflows/figma-ui-to-testcase.md) | Fetches Figma screens in auto-batches, groups state variants (Default, Error, Empty, Popup), and uploads UI test cases to Jira Xray. | Safe Area, Touch Target, Accessibility checks; cross-checked against Functional TCs to prevent duplication. |
+| [requirement-to-xray.md](./.agents/workflows/requirement-to-xray.md) | Turns module docs into BDD User Stories, Q&A audits, and Functional test cases, then syncs to Jira Xray. | Multi-stage Review Gates (`Gate 0 -> Final Gate`), 100% AC coverage, doc backtracking, zero duplicate Xray IDs. |
+| [figma-ui-to-xray.md](./.agents/workflows/figma-ui-to-xray.md) | Fetches Figma screens in auto-batches, groups state variants (Default, Error, Empty, Popup), and uploads UI test cases to Jira Xray. | Safe Area, Touch Target, Accessibility checks; cross-checked against Functional TCs to prevent duplication. |
 | [api-to-postman-cloud.md](./.agents/workflows/api-to-postman-cloud.md) | Audits OpenAPI specs against business docs, writes API test cases, injects & lints `pm.test` scripts, and pushes to Postman Cloud. | 3-case standard (Status, Full Schema, Business Data), Auto-DDT (>=4 `422` cases), pre-sync JS linter. |
 | [change-impact-cascade.md](./.agents/workflows/change-impact-cascade.md) | Traces direct & downstream module impact via `dependency-matrix.md` and applies diff-only updates across Docs, Analysis, and Test Cases. | Preserves existing `TC-ID` & Jira keys (`[ADD]` / `[MODIFY]` / `[DEPRECATE]`) and hands off to Impact-Based Regression. |
 

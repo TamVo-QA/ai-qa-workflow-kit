@@ -1,10 +1,10 @@
 ---
-description: End-to-end QA workflow from module docs to approved test cases (Scope Gate → Requirement Analysis → Test Case Generation → Handoff)
+description: End-to-end QA workflow from module docs to Jira Xray Cloud (Scope Gate → Requirement Analysis → Test Case Generation → Jira Xray Sync)
 ---
 
-# Workflow: Requirement Analysis → Test Cases
+# Workflow: Requirement Analysis → Test Cases → Jira Xray
 
-> **Rule**: High-level orchestration only. Before running Step 2 or Step 3, you **MUST** read the target `SKILL.md` (and its `references/` + `assets/`) in full for detailed rules and templates.
+> **Rule**: High-level orchestration only. Before running Step 2, Step 3, or Step 4, you **MUST** read the target `SKILL.md` (and its `references/` + `assets/`) in full for detailed rules and templates.
 
 ## Step 1: Scope Check (`🛑 Gate 0`)
 1. Read `docs/[Product]/[Module]/` + check related modules in `outputs/` for consistency. No README = STOP, suggest `requirement_ingestion`.
@@ -20,5 +20,7 @@ description: End-to-end QA workflow from module docs to approved test cases (Sco
 2. Execute one Unit at a time (🛑 **Gate 3.x** per unit) → run Final Audit (100% AC/BR coverage + deduplication) → 🛑 **Final Gate** → promote to `outputs/test-cases/[module]/[type]/`.
 3. **Backtracking**: If any review alters a requirement or UI label, sync back to `docs/` and `outputs/requirement-analysis/`.
 
-## Step 4: Optional Handoff
-Ask whether to proceed with `xray_uploader` (Functional/UI) or `postman_script_generator` (API).
+## Step 4: Jira Xray Cloud Sync (Immediate Post-Approval)
+1. **MUST read** `.agents/skills/xray_uploader/SKILL.md` in full (plus its `references/` and `assets/`).
+2. Immediately after `Final Gate` approval, sync the finalized Functional/UI test cases to **Jira Xray Cloud** (preserving existing Jira keys in `outputs/test-cases/xray-id-mapping.md`, creating new issues only for unmapped `TC-ID`s, and placing them into the target Xray folder).
+3. Return clickable links to the official test case file, updated `xray-id-mapping.md`, and Xray sync summary. *(For API test cases, use `api-to-postman-cloud.md` instead.)*

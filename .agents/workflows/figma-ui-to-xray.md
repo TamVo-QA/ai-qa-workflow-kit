@@ -1,12 +1,12 @@
 ---
-description: End-to-end automated UI QA workflow from Figma design to approved UI test cases per module (Auto-run, no intermediate review gates)
+description: End-to-end automated UI QA workflow from Figma design to Jira Xray Cloud per module (Auto-Batch UI Analysis → UI Test Cases → Jira Xray Sync)
 ---
 
-# Workflow: Figma UI → UI Test Cases (Auto-Run per Module)
+# Workflow: Figma UI → UI Test Cases → Jira Xray
 
 > **Rules**:
-> - Read the target `SKILL.md` (and its required UI `references/` + `assets/`) in full before executing Step 2 or Step 3.
-> - Skip `/draft` files and all Review Gates; write finalized **100% English** outputs directly to `outputs/` and delete `/tmp/figma/<module>/` immediately after Step 2.
+> - Read the target `SKILL.md` (and its required `references/` + `assets/`) in full before executing Step 2, Step 3, or Step 4.
+> - Write finalized **100% English** outputs directly to `outputs/` and delete `/tmp/figma/<module>/` immediately after Step 2.
 > - When multiple modules are requested, execute each module sequentially until all are completed.
 
 ## Step 1: Scope & Screen Grouping (Auto)
@@ -30,6 +30,7 @@ description: End-to-end automated UI QA workflow from Figma design to approved U
    - `Test Cases Table` (10 columns, Jira Xray standard, `Status: Approved`), starting each screen with an **Overall Layout & Responsive** test case followed by atomic visual/state/Safe Area/Touch Target/A11y cases.
 4. Append the **UI Element Coverage & Traceability Matrix**, deduplicate, renumber `TC-UI-[MOD]-[NNN]`, and write directly to `outputs/test-cases/[module]/ui/[YYYY-MM-DD]_[module].md` in **100% English**.
 
-## Step 4: Report & Optional Handoff
-Return clickable links to both official files (`ui-elements.md` and `ui/[date]_[module].md`) with screen/test counts, then ask whether to upload via `xray_uploader` or continue to the next module.
-
+## Step 4: Jira Xray Cloud Sync (Immediate Post-Approval)
+1. **MUST read** `.agents/skills/xray_uploader/SKILL.md` in full (plus its `references/` and `assets/`).
+2. After QA Lead approval of the generated UI test cases (or immediately in full auto-run mode when explicitly authorized), sync them directly to **Jira Xray Cloud** under the module's Xray UI folder and update `outputs/test-cases/xray-id-mapping.md` without duplicating existing Jira keys.
+3. Return clickable links to `ui-elements.md`, `ui/[date]_[module].md`, and `xray-id-mapping.md` with screen/test/Xray sync counts, then ask whether to continue to the next module.
